@@ -9,20 +9,12 @@ export function Navbar() {
   return (
     <nav data-ev-id="ev_6dbcd2dee1" className="bg-forest text-white shadow-lg sticky top-0 z-50">
       <div data-ev-id="ev_57d09fd73e" className="max-w-6xl mx-auto px-3 sm:px-4">
-        <div data-ev-id="ev_c3ac5ae20e" className="flex items-center justify-between h-auto py-1 sm:py-2">
+        <div data-ev-id="ev_c3ac5ae20e" className="flex items-center justify-between h-auto py-2 sm:py-3">
           {/* לוגו */}
-          <Link to="/" className="flex items-center gap-1 sm:gap-2 hover:opacity-90 transition-opacity flex-shrink-0">
-            <div data-ev-id="ev_2df0adff4a" className="flex flex-col leading-none">
-              <span data-ev-id="ev_3f76ea91fa" className="font-bold text-base sm:text-xl leading-tight">דאה</span>
-              
-              {/* מובייל בלבד - שתי שורות */}
-              <div data-ev-id="ev_58c0daf882" className="sm:hidden">
-                <span data-ev-id="ev_7572118d4f" className="text-white/80 text-[8px] leading-tight block">אפליקציה לזיהוי דורסים בתעופה</span>
-                <span data-ev-id="ev_063ef180ed" className="text-white/60 text-[7px] leading-tight block">על פי תצפית בשטח</span>
-              </div>
-              
-              {/* דסקטופ בלבד - שורה אחת */}
-              <span data-ev-id="ev_199925a425" className="hidden sm:block text-white/80 text-[11px] leading-tight">אפליקציה לזיהוי דורסים בתעופה - על פי תצפית בשטח</span>
+          <Link to="/" className="flex items-center gap-2 sm:gap-4 hover:opacity-90 transition-opacity flex-shrink-0">
+            {/* הוספת הלוגו */}
+            <div className="bg-white/95 p-1 sm:p-1.5 rounded-md shadow-sm shrink-0 flex items-center justify-center">
+              <img src={`${import.meta.env.BASE_URL}app-logo.png`} alt="שפת הציפורים" className="h-10 sm:h-14 w-auto object-contain text-gray-800 text-[10px]" />
             </div>
           </Link>
           
