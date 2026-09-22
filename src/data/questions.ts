@@ -27,7 +27,7 @@ export const QUESTIONS: Question[] = [
   { id: 'short_white_tail', text: 'האם הזנב קצר ולבן בבירור?', hint: null, diagram: 'tails' },
   { id: 'diamond_tail', text: 'האם הזנב מעויין (צורת יהלום)?', hint: null, diagram: 'tails' },
   { id: 'short_square', text: 'האם הזנב קצר מאוד ומרובע?', hint: null, diagram: 'tails' },
-  { id: 'shallow_v', text: 'האם בגלישה, הכנפיים מורמות בצורת V רדוד?', hint: 'wing_posture', diagram: 'wing_posture' },
+  { id: 'shallow_v', text: 'האם בגלישה, הכנפיים מורמות בצורת V רדוד?', hint: 'wing_posture', diagram: 'wing_posture', explanation: 'עקבים גולשים ב-V רדוד מאוד, בעוד זרונים מרימים את הכנפיים ל-V בולט וגבוה יותר. שימו לב שגם עיט זהוב (גדול משמעותית) גולש ב-V רדוד.' },
   { id: 'carpal', text: 'האם יש כתם כהה גדול בפרק הכנף (באזור "המרפק")?', hint: null, diagram: 'markings', signature_for: ['long_legged', 'common_buzzard', 'steppe_buzzard', 'rough_legged', 'snake_eagle'], signature_strength: 12 },
   { id: 'lanterns', text: 'האם יש "פנסים" - כתמים לבנים בולטים בבסיס הכנף הקדמי?', hint: null, diagram: 'lanterns' },
   { id: 'white_shoulders', text: 'האם יש כתמי לבן בולטים בכתפיים?', hint: null, diagram: 'markings' },

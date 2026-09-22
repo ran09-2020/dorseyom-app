@@ -27,7 +27,8 @@ const GLOSSARY_DATA: TermCategory[] = [
   diagram: 'wing_posture',
   terms: [
   { term: 'V עמוק', description: 'כנפיים מורמות בזווית חדה', example: 'דאה שחורת כתף' },
-  { term: 'V רדוד', description: 'כנפיים מורמות קלות', example: 'עקבים, זרונים' },
+  { term: 'V רדוד', description: 'כנפיים מורמות קלות', example: 'עקבים, עיט זהוב' },
+  { term: 'V בינוני', description: 'כנפיים מורמות בזווית בינונית (בולטת)', example: 'זרונים' },
   { term: 'כנף כפופה / M', description: 'אמה מורמת, יד מושפלת - צורת M', example: 'שלך' },
   { term: 'כנפיים שטוחות / ישרות', description: 'במישור אופקי', example: 'חיוויאי (בגלישה איטית)' },
   { term: 'כנפיים שמוטות', description: 'קצוות הכנפיים נמוכים מהגוף', example: 'עיט חורש, דיה שחורה' },

@@ -16,41 +16,49 @@ interface WingPosture {
 }
 
 const WING_POSTURES: WingPosture[] = [
-{
-  id: 'shallow_v',
-  name: 'V רדוד',
-  description: 'כנפיים מורמות קלות',
-  attrKey: 'shallow_v',
-  gridPosition: { row: 0, col: 0 }
-},
-{
-  id: 'deep_v',
-  name: 'V עמוק',
-  description: 'כנפיים מורמות בזווית חדה',
-  attrKey: 'deep_v',
-  gridPosition: { row: 0, col: 1 }
-},
-{
-  id: 'flat',
-  name: 'שטוח / ישר',
-  description: 'כנפיים במישור אופקי',
-  attrKey: 'flat_wings',
-  gridPosition: { row: 0, col: 2 }
-},
-{
-  id: 'drooping',
-  name: 'כנפיים שמוטות',
-  description: 'קצוות הכנפיים נמוכים מהגוף',
-  attrKey: 'drooping',
-  gridPosition: { row: 1, col: 0 }
-},
-{
-  id: 'kinked',
-  name: 'כנף כפופה (M חד)',
-  description: 'אמה מורמת, יד מושפלת',
-  attrKey: 'kinked_wing',
-  gridPosition: { row: 1, col: 1 }
-}];
+  {
+    id: 'flat',
+    name: 'שטוח / ישר',
+    description: 'כנפיים במישור אופקי',
+    attrKey: 'flat_wings',
+    gridPosition: { row: 0, col: 0 }
+  },
+  {
+    id: 'deep_v',
+    name: 'V עמוק',
+    description: 'כנפיים מורמות בזווית חדה',
+    attrKey: 'deep_v',
+    gridPosition: { row: 0, col: 1 }
+  },
+  {
+    id: 'drooping',
+    name: 'כנפיים שמוטות',
+    description: 'קצוות הכנפיים נמוכים מהגוף',
+    attrKey: 'drooping',
+    gridPosition: { row: 1, col: 0 }
+  },
+  {
+    id: 'shallow_v',
+    name: 'V רדוד',
+    description: 'כנפיים מורמות קלות',
+    attrKey: 'shallow_v',
+    gridPosition: { row: 1, col: 1 }
+  },
+  {
+    id: 'kinked',
+    name: 'כנף כפופה חדה (M חד)',
+    description: 'אמה מורמת, יד מושפלת',
+    attrKey: 'kinked_wing',
+    gridPosition: { row: 2, col: 0 }
+  },
+  {
+    id: 'medium_v',
+    name: 'V בינוני',
+    description: 'כנפיים מורמות בזווית בינונית',
+    attrKey: 'medium_v',
+    gridPosition: { row: 2, col: 1 }
+  }
+];
 
 
 export default function WingPostures() {
@@ -65,6 +73,14 @@ export default function WingPostures() {
       // For flat_wings, check if bird doesn't have deep_v, shallow_v, kinked_wing, or drooping
       if (attrKey === 'flat_wings') {
         if (!bird.attrs.deep_v && !bird.attrs.shallow_v && !bird.attrs.kinked_wing && !bird.attrs.drooping) {
+          birds.push({ id, name: bird.name });
+        }
+      } else if (attrKey === 'medium_v') {
+        if (bird.attrs['shallow_v'] && bird.name.includes('זרון')) {
+          birds.push({ id, name: bird.name });
+        }
+      } else if (attrKey === 'shallow_v') {
+        if (bird.attrs['shallow_v'] && !bird.name.includes('זרון')) {
           birds.push({ id, name: bird.name });
         }
       } else if (bird.attrs[attrKey] === true) {
@@ -112,10 +128,10 @@ export default function WingPostures() {
           <div data-ev-id="ev_e1fca571d0" className="absolute inset-0">
             {/* Grid: 3 columns, 2 rows (excluding header ~15% top) */}
             {WING_POSTURES.map((posture) => {
-              const top = posture.gridPosition.row === 0 ? '15%' : '57%';
-              const height = '42%';
-              const left = `${posture.gridPosition.col * 33.33}%`;
-              const width = '33.33%';
+              const top = `${posture.gridPosition.row * 33.33}%`;
+              const height = '33.33%';
+              const left = `${posture.gridPosition.col * 50}%`;
+              const width = '50%';
 
               return (
                 <button data-ev-id="ev_8b24dce32c"

@@ -2,10 +2,10 @@ import { X } from 'lucide-react';
 import wingPosturesImage from '@/assets/uploads/wing-postures.png';
 import diagramMarkings from '@/assets/uploads/diagram-markings.jpg';
 import diagramTails from '@/assets/uploads/diagram-tails.jpg';
-import diagramLanterns from '@/assets/uploads/diagram-lanterns.jpg';
+import diagramLanterns from '@/assets/uploads/diagram-lanterns.png';
 import diagramRump from '@/assets/uploads/diagram-rump.jpg';
 import diagramWings from '@/assets/uploads/diagram-wings.jpg';
-import diagramTwoToneWings from '@/assets/uploads/diagram-two-tone-wings.png';
+import diagramTwoToneWings from '@/assets/uploads/diagram-two-tone-wings.jpg';
 import diagramForwardWrist from '@/assets/uploads/forward-wrist-diagram.png';
 import diagramBrightWindows from '@/assets/uploads/bright-windows-diagram.png';
 import diagramCrescent from '@/assets/uploads/crescent-diagram.png';
@@ -20,11 +20,12 @@ interface HintModalProps {
   hintType: DiagramType;
 }
 
-const DIAGRAMS: Record<Exclude<DiagramType, null>, {image: string;title: string;alt: string;}> = {
+const DIAGRAMS: Record<Exclude<DiagramType, null>, {image: string;title: string;alt: string;description?: string;}> = {
   wing_posture: {
     image: wingPosturesImage,
     title: 'מנחי כנף בגלישה',
-    alt: 'תרשים מנחי כנפיים בגלישה - V עמוק, V רדוד, שטוח, שמוט'
+    alt: 'תרשים מנחי כנפיים בגלישה - V עמוק, V רדוד, שטוח, שמוט',
+    description: 'שימו לב: התמונה מציגה הפרדה חשובה - V רדוד מאפיין עקבים (וגם את העיט הזהוב), בעוד ש-V בינוני וזוויתי יותר מאפיין זרונים. V עמוק וחד מאפיין בעיקר את הדאה שחורת הכתף.'
   },
   markings: {
     image: diagramMarkings,
@@ -104,13 +105,18 @@ export function HintModal({ isOpen, onClose, hintType }: HintModalProps) {
           </button>
         </div>
         
-        {/* Image */}
+        {/* Image & Description */}
         <div data-ev-id="ev_edca3013a1" className="p-4 overflow-y-auto max-h-[calc(85vh-80px)]">
           <img data-ev-id="ev_2b6378e7db"
           src={diagram.image}
           alt={diagram.alt}
           className="w-full rounded-lg" />
-
+          
+          {diagram.description && (
+            <div className="mt-4 p-3 bg-amber-50 rounded-lg text-amber-900 text-sm leading-relaxed border border-amber-100">
+              💡 {diagram.description}
+            </div>
+          )}
         </div>
       </div>
     </div>);

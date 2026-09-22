@@ -84,6 +84,16 @@ export function TagFilter({ onSelectBird, birdsData }: TagFilterProps) {
         const isSmall = bird.attrs['small'] === true;
         return !isGiant && !isVeryLarge && !isSmall;
       }
+      if (tag.attr === 'medium_v') {
+        return bird.attrs['shallow_v'] === tag.value && bird.name.includes('זרון');
+      }
+      if (tag.attr === 'shallow_v') {
+        return bird.attrs['shallow_v'] === tag.value && !bird.name.includes('זרון');
+      }
+      if (tag.attr === 'flat_wings') {
+        const isFlat = !bird.attrs.deep_v && !bird.attrs.shallow_v && !bird.attrs.kinked_wing && !bird.attrs.drooping;
+        return isFlat === tag.value;
+      }
       return bird.attrs[tag.attr] === tag.value;
     }).length;
   }, [birdsData, customTagBirds]);
@@ -161,6 +171,16 @@ export function TagFilter({ onSelectBird, birdsData }: TagFilterProps) {
             const isVeryLarge = bird.attrs['very_large'] === true;
             const isSmall = bird.attrs['small'] === true;
             return !isGiant && !isVeryLarge && !isSmall;
+          }
+          if (tag.attr === 'medium_v') {
+            return bird.attrs['shallow_v'] === tag.value && bird.name.includes('זרון');
+          }
+          if (tag.attr === 'shallow_v') {
+            return bird.attrs['shallow_v'] === tag.value && !bird.name.includes('זרון');
+          }
+          if (tag.attr === 'flat_wings') {
+            const isFlat = !bird.attrs.deep_v && !bird.attrs.shallow_v && !bird.attrs.kinked_wing && !bird.attrs.drooping;
+            return isFlat === tag.value;
           }
           return bird.attrs[tag.attr] === tag.value;
         });

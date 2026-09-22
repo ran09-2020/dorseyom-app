@@ -18,6 +18,17 @@ export function TagBirdPreview({ tag, onConvertToManual }: TagBirdPreviewProps) 
       return !isGiant && !isVeryLarge && !isSmall;
     }
 
+    if (tag.attr === 'medium_v') {
+      return bird.attrs['shallow_v'] === tag.attr_value && bird.name.includes('זרון');
+    }
+    if (tag.attr === 'shallow_v') {
+      return bird.attrs['shallow_v'] === tag.attr_value && !bird.name.includes('זרון');
+    }
+    if (tag.attr === 'flat_wings') {
+      const isFlat = !bird.attrs.deep_v && !bird.attrs.shallow_v && !bird.attrs.kinked_wing && !bird.attrs.drooping;
+      return isFlat === tag.attr_value;
+    }
+
     // Regular attribute check
     return bird.attrs[tag.attr] === tag.attr_value;
   });
