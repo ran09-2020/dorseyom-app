@@ -279,12 +279,12 @@ export const BIRDS: Record<string, Bird> = {
     attrs: { giant: false, very_large: false, small: false, two_tone_wings: false, hover: false, deep_v: false, shallow_v: false, drooping: false, kinked_wing: false, light_bars: false, forked_any: false, forked: false, forked_shallow: false, diamond_tail: false, short_square: false, carpal: false, lanterns: false, white_shoulders: false, pale_head: false, white_back_patch: true, owl_head: false, dove_head: false, helmet: false, low_white_rump: false, black_shoulders: false, near_water: false, uniform_grey: false, rusty_cap: false, rusty_trousers: false, trailing_edge: false, tail_band: false, three_tail_bands: false, pointed_wings: false, spotted_back: false, beard: false, long_gape: false, ink_tip: false, white_thighs: false, pink_head: false, short_white_tail: false, large_eagle: false }
   },
 
-  booted: {
-    name: 'עיט גמדי',
+  booted_light: {
+    name: 'עיט גמדי (מופע בהיר)',
     latin: 'Hieraaetus pennatus',
-    desc: 'הקטן בעיטים. נפוץ במעבר ובקיץ. יש מופע בהיר וכהה.',
-    features: ['"פנסים" - כתמי לבן בולטים בבסיס הכנף הקדמי - ייחודי!', 'כנפיים דו-גוניות במופע בהיר', 'קטן מעיט - בגודל עקב'],
-    diff_desc: 'הקטן ביותר בקבוצה זו. בגודל עקב. "פנסים" - שני כתמי לבן בולטים מאוד (בפרט במופע הכהה) בבסיס הכנף הקדמי. מופע בהיר: כנפיים לבנות מקדימה ושחורות מאחורה. בטן לבנה עם פיספוס אורך חום על החזה. כתמים כהים סביב העיניים. מופע כהה: קשה יותר לזיהוי. לחפש את "אורות הנחיתה" במבט מלפנים. ראו צילום בגלרייה.',
+    desc: 'הקטן בעיטים. המופע הבהיר והנפוץ יותר עם כנפיים דו-גוניות.',
+    features: ['"פנסים" - כתמי לבן בולטים בבסיס הכנף הקדמי - ייחודי!', 'כנפיים דו-גוניות ברורות', 'קטן מעיט - בגודל עקב'],
+    diff_desc: 'מופע בהיר: כנפיים לבנות מקדימה ושחורות מאחורה. בטן לבנה עם פיספוס אורך חום על החזה. "פנסים" בבסיס הכנף.',
     quick_marks: ['"פנסים" בבסיס הכנף', 'כנפיים דו-גוניות', 'בגודל עקב'],
     family: 'eagles',
     regions: ['all'],
@@ -293,6 +293,21 @@ export const BIRDS: Record<string, Bird> = {
     rarity: 'common',
     migrationCommon: false,
     attrs: { giant: false, very_large: false, small: false, two_tone_wings: true, hover: false, deep_v: false, shallow_v: null, drooping: false, kinked_wing: false, light_bars: false, forked_any: false, forked: false, forked_shallow: false, diamond_tail: false, short_square: false, carpal: false, lanterns: true, white_shoulders: false, pale_head: false, white_back_patch: false, owl_head: false, dove_head: false, helmet: false, low_white_rump: false, black_shoulders: false, near_water: false, uniform_grey: false, rusty_cap: false, rusty_trousers: false, trailing_edge: false, tail_band: false, three_tail_bands: false, pointed_wings: false, spotted_back: false, beard: false, long_gape: false, ink_tip: false, white_thighs: false, pink_head: false, short_white_tail: false, large_eagle: false }
+  },
+  booted_dark: {
+    name: 'עיט גמדי (מופע כהה)',
+    latin: 'Hieraaetus pennatus',
+    desc: 'הקטן בעיטים. המופע הכהה והפחות נפוץ, כולו חום-כהה למעט "אורות הנחיתה".',
+    features: ['"פנסים" - כתמי לבן בולטים בבסיס הכנף הקדמי - ייחודי!', 'כולו כהה', 'קטן מעיט - בגודל עקב'],
+    diff_desc: 'מופע כהה: קשה לזיהוי מעקבים ודיות. גוף וכנפיים כהים לחלוטין. סימן הזיהוי המובהק - לחפש את "אורות הנחיתה" הלבנים במבט מלפנים.',
+    quick_marks: ['"פנסים" בבסיס הכנף', 'כהה לחלוטין', 'בגודל עקב'],
+    family: 'eagles',
+    regions: ['all'],
+    seasonStatus: ['summer', 'passage'],
+    seasonMonths: 'מרץ-אוק׳',
+    rarity: 'common',
+    migrationCommon: false,
+    attrs: { giant: false, very_large: false, small: false, two_tone_wings: false, hover: false, deep_v: false, shallow_v: null, drooping: false, kinked_wing: false, light_bars: false, forked_any: false, forked: false, forked_shallow: false, diamond_tail: false, short_square: false, carpal: false, lanterns: true, white_shoulders: false, pale_head: false, white_back_patch: false, owl_head: false, dove_head: false, helmet: false, low_white_rump: false, black_shoulders: false, near_water: false, uniform_grey: false, rusty_cap: false, rusty_trousers: false, trailing_edge: false, tail_band: false, three_tail_bands: false, pointed_wings: false, spotted_back: false, beard: false, long_gape: false, ink_tip: false, white_thighs: false, pink_head: false, short_white_tail: false, large_eagle: false }
   },
   short_toed: {
     name: 'חיוויאי',

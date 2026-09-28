@@ -15,7 +15,7 @@ export const QUESTIONS: Question[] = [
   { id: 'giant', text: 'האם הדורס ענק - בגודל נשר ומעלה (מוטת כנפיים מעל 2.5 מ׳)?', hint: null, signature_for: ['cinereous_vulture', 'lappet_faced', 'griffon', 'lammergeier', 'white_tail'], signature_strength: 50 },
   { id: 'large_eagle', text: 'האם הדורס בגודל עיט גדול (מוטת כנפיים 185-225 ס"מ)?', hint: null, signature_for: ['golden', 'imperial', 'steppe', 'tawny'], signature_strength: 50 },
   { id: 'small', text: 'האם הדורס קטן (בגודל בז מצוי או פחות)?', hint: null, signature_for: ['sparrowhawk', 'levant_sparrowhawk', 'common_kestrel', 'lesser_kestrel', 'merlin', 'hobby'], signature_strength: 45 },
-  { id: 'two_tone_wings', text: 'האם הכנפיים דו-גוניות - לבנות/בהירות מקדימה ושחורות/כהות מאחורה?', hint: null, diagram: 'two_tone_wings', signature_for: ['booted', 'osprey', 'egyptian'], signature_strength: 50 },
+  { id: 'two_tone_wings', text: 'האם הכנפיים דו-גוניות - לבנות/בהירות מקדימה ושחורות/כהות מאחורה?', hint: null, diagram: 'two_tone_wings', signature_for: ['booted_light', 'osprey', 'egyptian'], signature_strength: 50 },
   { id: 'hover', text: 'האם הדורס מרפרף במקום (עומד באוויר)?', hint: null },
   { id: 'deep_v', text: 'האם בגלישה, הכנפיים מורמות בצורת V עמוק?', hint: 'wing_posture', diagram: 'wing_posture' },
   { id: 'light_bars', text: 'האם יש פסי רוחב כהים על הכנפיים (לא על הבטן)?', hint: null, diagram: 'markings' },
