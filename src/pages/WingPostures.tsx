@@ -12,7 +12,7 @@ interface WingPosture {
   description: string;
   attrKey: string;
   // Position in the grid (percentage based)
-  gridPosition: {row: number;col: number;};
+  gridPosition: { row: number; col: number; };
 }
 
 const WING_POSTURES: WingPosture[] = [
@@ -66,8 +66,8 @@ export default function WingPostures() {
   const navigate = useNavigate();
 
   // Get birds for a specific wing posture
-  const getBirdsForPosture = (attrKey: string): {id: string;name: string;}[] => {
-    const birds: {id: string;name: string;}[] = [];
+  const getBirdsForPosture = (attrKey: string): { id: string; name: string; }[] => {
+    const birds: { id: string; name: string; }[] = [];
 
     Object.entries(BIRDS).forEach(([id, bird]) => {
       // For flat_wings, check if bird doesn't have deep_v, shallow_v, kinked_wing, or drooping
@@ -112,18 +112,18 @@ export default function WingPostures() {
             בחרו את מנח הכנפיים שראיתם בשטח - ותקבלו רשימת דורסים אפשריים
           </p>
           <p data-ev-id="ev_cb398113eb" className="text-sm text-amber-700 bg-amber-50 rounded-lg p-3 mt-4 inline-block">
-            💡 מנח הכנפיים בגלישה הוא אחד הסימנים החשובים ביותר לזיהוי דורסים מרחוק!
+            💡 מנח הכנפיים בדאייה הוא אחד הסימנים החשובים ביותר לזיהוי דורסים מרחוק!
           </p>
         </div>
 
         {/* Wing Postures Image with Clickable Regions */}
         <div data-ev-id="ev_16d8e4e418" className="relative bg-white rounded-2xl shadow-lg overflow-hidden mb-6">
           <img data-ev-id="ev_18e676daab"
-          src={wingPosturesImage}
-          alt="תצורות כנפיים ואופני תעופה"
-          className="w-full h-auto" />
+            src={wingPosturesImage}
+            alt="תצורות כנפיים ואופני תעופה"
+            className="w-full h-auto" />
 
-          
+
           {/* Clickable overlay regions */}
           <div data-ev-id="ev_e1fca571d0" className="absolute inset-0">
             {/* Grid: 3 columns, 2 rows (excluding header ~15% top) */}
@@ -135,20 +135,19 @@ export default function WingPostures() {
 
               return (
                 <button data-ev-id="ev_8b24dce32c"
-                key={posture.id}
-                onClick={() => handlePostureClick(posture.id)}
-                className={`absolute transition-all duration-200 ${
-                selectedPosture === posture.id ?
-                'bg-forest/20 ring-4 ring-forest ring-inset' :
-                'hover:bg-forest/10'}`
-                }
-                style={{
-                  top,
-                  left,
-                  width,
-                  height
-                }}
-                title={posture.name} />);
+                  key={posture.id}
+                  onClick={() => handlePostureClick(posture.id)}
+                  className={`absolute transition-all duration-200 ${selectedPosture === posture.id ?
+                      'bg-forest/20 ring-4 ring-forest ring-inset' :
+                      'hover:bg-forest/10'}`
+                  }
+                  style={{
+                    top,
+                    left,
+                    width,
+                    height
+                  }}
+                  title={posture.name} />);
 
 
             })}
@@ -157,48 +156,48 @@ export default function WingPostures() {
 
         {/* Selected Posture Results */}
         {selectedPosture && selectedPostureData &&
-        <div data-ev-id="ev_44f9502907" className="bg-white rounded-2xl shadow-lg p-6 animate-in fade-in slide-in-from-top-4 duration-300">
+          <div data-ev-id="ev_44f9502907" className="bg-white rounded-2xl shadow-lg p-6 animate-in fade-in slide-in-from-top-4 duration-300">
             <div data-ev-id="ev_3b0f310f70" className="flex items-center justify-between mb-4">
               <div data-ev-id="ev_240f8185ac">
                 <h2 data-ev-id="ev_76b3649fbd" className="text-xl font-bold text-forest">{selectedPostureData.name}</h2>
                 <p data-ev-id="ev_462ca3be9d" className="text-sm text-gray-500">{selectedPostureData.description}</p>
               </div>
               <button data-ev-id="ev_0533abfd0b"
-            onClick={() => setSelectedPosture(null)}
-            className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                onClick={() => setSelectedPosture(null)}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors">
 
                 <X className="w-5 h-5 text-gray-500" />
               </button>
             </div>
-            
+
             <p data-ev-id="ev_c9b2045e79" className="text-sm text-forest font-medium mb-3">
               {selectedBirds.length} דורסים במנח זה:
             </p>
-            
+
             <div data-ev-id="ev_131f7a57c3" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {selectedBirds.length > 0 ?
-            selectedBirds.map((bird) =>
-            <button data-ev-id="ev_6398e510e9"
-            key={bird.id}
-            onClick={() => handleBirdClick(bird.id)}
-            className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-forest/5 transition-colors text-right">
+                selectedBirds.map((bird) =>
+                  <button data-ev-id="ev_6398e510e9"
+                    key={bird.id}
+                    onClick={() => handleBirdClick(bird.id)}
+                    className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-forest/5 transition-colors text-right">
 
                     <span data-ev-id="ev_e5698d87c2" className="font-medium text-gray-800 text-sm">{bird.name}</span>
                     <ArrowLeft className="w-4 h-4 text-forest flex-shrink-0" />
                   </button>
-            ) :
+                ) :
 
-            <p data-ev-id="ev_9439c6f879" className="text-sm text-gray-500 col-span-full text-center py-4">
+                <p data-ev-id="ev_9439c6f879" className="text-sm text-gray-500 col-span-full text-center py-4">
                   אין דורסים במנח זה
                 </p>
-            }
+              }
             </div>
           </div>
         }
 
         {/* Hint when nothing selected */}
         {!selectedPosture &&
-        <div data-ev-id="ev_75dfe67d58" className="text-center text-gray-500 py-8">
+          <div data-ev-id="ev_75dfe67d58" className="text-center text-gray-500 py-8">
             <p data-ev-id="ev_316da53f76">👆 לחצו על אחד ממנחי הכנפיים בתמונה למעלה</p>
           </div>
         }

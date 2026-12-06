@@ -15,11 +15,13 @@ import WingPostures from '@/pages/WingPostures';
 import SizeIdentification from '@/pages/SizeIdentification';
 import Help from '@/pages/Help';
 import { ScrollToTop } from '@/components/ScrollToTop';
+import { OnboardingModal } from '@/components/OnboardingModal';
 
 export default function App() {
 	return (
 		<>
 			<ScrollToTop />
+			<OnboardingModal />
 			<Routes>
 				<Route path="/" element={<Home />} />
 				<Route path="/quiz" element={<Index />} />
